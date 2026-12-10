@@ -4,6 +4,6 @@
   "type": "module",
   "private": true,
   "dependencies": {
-    "viem": "^2.58.2"
+    "viem": "^2.58.10"
   }
 }
