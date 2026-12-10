@@ -13,12 +13,12 @@ W, H = 960, 540
 FONT = ("system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', "
         "'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', Arial, sans-serif")
 MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
-# Palette matches the site's light theme (一起玩 Web3): lavender paper, indigo ink,
-# violet brand, mint-teal and amber/red for status. Text pairs keep >= 4.5:1.
-C = dict(paper="#ffffff", paper2="#f3f1fd", ink="#1a1540", ink2="#3b3666", ink3="#55507e",
-         rule="#c9c4e6", brand="#5a2be0", brandSoft="#ece7ff", teal="#0d6656", tealSoft="#e1f5ee",
-         amber="#6b4700", amberSoft="#fdf1d6", amberLine="#b9861f", red="#a12a2a", redSoft="#fde6e3",
-         grey="#77729f", greySoft="#eceaf6")
+# Palette matches the site's light theme: archival gallery paper, charcoal ink,
+# royal cobalt brand, verdigris teal and amber/crimson for status. Text pairs keep >= 4.5:1.
+C = dict(paper="#ffffff", paper2="#f3f4f6", ink="#111318", ink2="#3a404d", ink3="#576071",
+         rule="#d0d5df", brand="#1d4ed8", brandSoft="#edf2ff", teal="#0f6a56", tealSoft="#eaf6f2",
+         amber="#6d4406", amberSoft="#fef7e6", amberLine="#b88218", red="#a82424", redSoft="#fdf0ef",
+         grey="#687285", greySoft="#eef0f4")
 
 
 def t(x, y, s, size=18, weight=400, fill=C["ink"], anchor="start", mono=False, italic=False):
@@ -351,31 +351,24 @@ def og(lang):
         return (f'<text x="{x}" y="{y}" font-family="{escape(OG_FONT, quote=True)}" font-size="{size}" '
                 f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{escape(s)}</text>')
 
-    b = ('<defs>'
-         '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f5fe"/><stop offset="1" stop-color="#ece7ff"/></linearGradient>'
-         '<radialGradient id="g1" cx="0.1" cy="0.05" r="0.6"><stop offset="0" stop-color="#7a52ff" stop-opacity="0.30"/><stop offset="1" stop-color="#7a52ff" stop-opacity="0"/></radialGradient>'
-         '<radialGradient id="g2" cx="0.95" cy="0.9" r="0.55"><stop offset="0" stop-color="#ff7a59" stop-opacity="0.26"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>'
-         '<linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b4dff"/><stop offset="1" stop-color="#4218c2"/></linearGradient>'
-         '</defs>')
-    b += f'<rect width="{OG_W}" height="{OG_H}" fill="url(#bg)"/><rect width="{OG_W}" height="{OG_H}" fill="url(#g1)"/><rect width="{OG_W}" height="{OG_H}" fill="url(#g2)"/>'
-    # abstract geometric accents (no clip-art)
-    b += '<rect x="985" y="60" width="150" height="150" rx="40" fill="url(#mk)" transform="rotate(12 1060 135)"/>'
-    b += '<path d="M1038 100v70a5 5 0 0 0 7.6 4.3l56-35a5 5 0 0 0 0-8.6l-56-35a5 5 0 0 0-7.6 4.3Z" fill="#fff" transform="rotate(12 1060 135)"/>'
-    b += '<circle cx="1135" cy="228" r="22" fill="#ff7a59" stroke="#fff" stroke-width="6"/>'
-    b += '<circle cx="960" cy="560" r="90" fill="none" stroke="#5a2be0" stroke-opacity="0.14" stroke-width="22"/>'
-    b += '<rect x="1080" y="470" width="54" height="54" rx="14" fill="#20c997" fill-opacity="0.35" transform="rotate(-14 1107 497)"/>'
+    b = (f'<rect width="{OG_W}" height="{OG_H}" fill="#fbfbfc"/>'
+         f'<rect x="28" y="28" width="{OG_W - 56}" height="{OG_H - 56}" rx="20" fill="#ffffff" stroke="#e1e4eb" stroke-width="1.5"/>'
+         f'<rect x="28" y="28" width="{OG_W - 56}" height="8" rx="4" fill="#1d4ed8"/>')
+    # crisp architectural emblem matching favicon
+    b += ('<rect x="984" y="84" width="128" height="128" rx="28" fill="#1d4ed8"/>'
+          '<path d="M1048 112 1080 130.5v37L1048 186l-32-18.5v-37L1048 112Z" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>'
+          '<path d="M1038.5 136v26l22.5-13-22.5-13Z" fill="#ffffff"/>')
     # wordmark
     lead, acc = ("一起玩", "Web3") if zh else ("Let’s Play", "Web3")
-    b += (f'<text x="80" y="200" font-family="{escape(OG_FONT, quote=True)}" font-size="96" font-weight="800" letter-spacing="-2">'
-          f'<tspan fill="#1a1540">{escape(lead)} </tspan><tspan fill="#5a2be0">{acc}</tspan></text>')
+    b += (f'<text x="80" y="192" font-family="{escape(OG_FONT, quote=True)}" font-size="92" font-weight="800" letter-spacing="-2">'
+          f'<tspan fill="#111318">{escape(lead)} </tspan><tspan fill="#1d4ed8">{acc}</tspan></text>')
     sub = ["从生活理解区块链，", "再亲手在测试网上验证"] if zh else ["Understand blockchains through everyday", "life, then verify it on a testnet"]
-    b += "".join(ot(80, 285 + i * 52, s_, 38, 600, "#3b3666") for i, s_ in enumerate(sub))
-    pill = "仅 Ethereum Sepolia 测试网 · 预算 0 美元 · 不构成投资建议" if zh else "Ethereum Sepolia testnet only · $0 budget · Not financial advice"
-    b += f'<rect x="80" y="420" width="{760 if zh else 880}" height="62" rx="31" fill="#ffffff" stroke="#c9c4e6" stroke-width="2"/>'
-    b += f'<circle cx="114" cy="451" r="9" fill="#ff7a59"/>'
-    b += ot(136, 460, pill, 25, 650, "#1a1540")
+    b += "".join(ot(80, 276 + i * 50, s_, 36, 550, "#3a404d") for i, s_ in enumerate(sub))
+    note = "仅 Ethereum Sepolia 测试网 · 预算 0 美元 · 不构成投资建议" if zh else "Ethereum Sepolia testnet only · $0 budget · Not financial advice"
+    b += '<line x1="80" y1="416" x2="1120" y2="416" stroke="#e1e4eb" stroke-width="1.5"/>'
+    b += ot(80, 472, note, 25, 600, "#111318")
     foot = "中文 · English  ·  快照 2026-11-12 · 区块 12117419" if zh else "English · 中文  ·  Snapshot 2026-11-12 · block 12117419"
-    b += ot(80, 556, foot, 24, 600, "#55507e")
+    b += ot(80, 548, foot, 23, 500, "#576071")
     p = OUT.parent / "og" / f"{lang}.svg"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {OG_W} {OG_H}" width="{OG_W}" height="{OG_H}">{b}</svg>\n', encoding="utf-8")

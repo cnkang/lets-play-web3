@@ -11,7 +11,17 @@ import { href } from '../data/site'
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>找不到页面 · Page not found · 一起玩 Web3 · Let’s Play Web3</title>
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <script is:inline>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme')
+          var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.setAttribute('data-theme', 'dark')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>

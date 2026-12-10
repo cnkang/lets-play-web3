@@ -60,27 +60,28 @@ const jsonLd = [
 ---
 <BaseLayout lang={lang} title={t.siteTitle} description={description} path="" jsonLd={jsonLd}>
   <section class="hero-band" aria-labelledby="hero-title">
-   <div class="hero-deco" aria-hidden="true"><span class="glow"></span><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></div>
-   <div class="hero">
-    <div>
-      <p class="kicker"><span class="pill">{t.siteTitle}</span><span>{zh ? '免费入门指南 · 中英双语 · 测试网实验' : 'A hands-on guide for beginners · Free · Bilingual'}</span></p>
+    <div class="hero">
       <h1 id="hero-title">{t.siteTagline}</h1>
       <p class="sub">
         <Nw text={zh
-          ? '会用电脑、会上网，却不知道区块链有什么用？从几家店共用积分这样的例子出发，分清什么时候需要区块链、什么时候普通数据库就够了。再跟着真实实验，看懂交易、合约和授权。实验使用 Sepolia——以太坊专门用来练习的测试网，预算 $0。遇到生词，点旁边的 ?。'
-          : 'Comfortable with a computer, but new to blockchains? Start with everyday examples to learn when a blockchain helps and when a database is enough. Then follow real experiments to understand transactions, contracts and approvals. The labs used Sepolia, Ethereum’s practice network, with a $0 budget. Press ? beside a new term for an explanation.'} />
+          ? '从几家店共用积分等日常场景出发，分清何时需要区块链，再通过 Sepolia 测试网真实记录核对交易、合约与授权。预算 $0，遇到生词点 ?。'
+          : 'Start with everyday examples to see when a blockchain beats a database, then inspect real Sepolia testnet transactions, contracts and approvals. $0 budget; press ? on any term.'} />
       </p>
       <div class="btn-row">
         <a class="btn primary" href={href(`${lang}/chapters/01-how-to-read/`)}>{zh ? '从第 1 章开始读' : 'Start with Chapter 1'}</a>
-        <a class="btn ghost" href={href(`${lang}/chapters/08-lab-counter/#inspect-a-transaction`)}>{zh ? '看一笔测试网交易' : 'Inspect a testnet transaction'}</a>
       </div>
-      <p><Nw text={zh ? '只想先看看？第二个入口会带你核对交易状态、代币转账和事件。无需连接钱包、领币或注册账号。' : 'Just looking? The second link walks you through status, token transfers and an event. No wallet connection, faucet or account needed.'} /></p>
+      <div class="hero-stage">
+        <div class="hero-art">
+          <img src={href(`diagrams/${lang}/counter.svg`)} width="960" height="540"
+            alt={zh ? 'Counter 实验：计数从 0 加到 1，清零，再加到 2；每一步都留下交易记录，清零不会抹掉历史。' : 'The Counter lab: the count rises from 0 to 1, resets, then reaches 2. Each step leaves a transaction record; resetting does not erase history.'} />
+        </div>
+        <div class="hero-stage-foot">
+          <a href={href(`${lang}/chapters/08-lab-counter/#inspect-a-transaction`)}>
+            {zh ? '无需钱包或账号，先跟着核对一笔 Sepolia 测试网交易' : 'No wallet or account needed: inspect a live Sepolia testnet transaction'}<span aria-hidden="true"> →</span>
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="hero-art">
-      <img src={href(`diagrams/${lang}/counter.svg`)} width="960" height="540"
-        alt={zh ? 'Counter 实验：计数从 0 加到 1，清零，再加到 2；每一步都留下交易记录，清零不会抹掉历史。' : 'The Counter lab: the count rises from 0 to 1, resets, then reaches 2. Each step leaves a transaction record; resetting does not erase history.'} />
-    </div>
-   </div>
   </section>
 
   <div class="home-section notes-stack">
