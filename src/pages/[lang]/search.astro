@@ -18,9 +18,12 @@ const contentsHref = href(`${lang}/#contents-title`)
       <p>{zh ? '也可以用顶部「目录」或首页目录翻到每一章，不必依赖搜索。' : 'You can also reach every chapter from Contents in the menu or on the home page, without using search.'}</p>
       <form class="search-form" role="search" action="" method="get" id="search-form">
         <label for="q">{zh ? '输入关键词（例如 approve、nonce、0xc3F2…）' : 'Enter a keyword (for example approve, nonce, 0xc3F2…)'}</label>
-        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" />
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" />
+        </div>
       </form>
-      <p id="search-status" role="status" aria-live="polite" class="snapshot" style="margin-top:1rem"></p>
+      <p id="search-status" role="status" aria-live="polite" class="search-status"></p>
       <p class="search-fallback"><a href={contentsHref}><Nw text={zh ? '返回目录，浏览全部章节' : 'Go back to the contents and browse all chapters'} /></a></p>
       <ol id="search-results" class="search-results" aria-label={zh ? '搜索结果' : 'Search results'}></ol>
       <noscript><p>{zh ? '搜索需要 JavaScript。请改用目录浏览。' : 'Search needs JavaScript. Please use the contents instead.'}</p></noscript>

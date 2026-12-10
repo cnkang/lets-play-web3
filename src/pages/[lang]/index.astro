@@ -64,10 +64,7 @@ const jsonLd = [
 ---
 <BaseLayout lang={lang} title={t.siteTitle} description={description} path="" jsonLd={jsonLd}>
   <section class="hero-band" aria-labelledby="hero-title">
-   <div class="hero-deco" aria-hidden="true"><span class="glow"></span><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></div>
-   <div class="hero">
-    <div>
-      <p class="kicker"><span class="pill">{zh ? '动手玩，轻松学懂 Web3' : 'Learn Web3 by playing with it'}</span></p>
+    <div class="hero">
       <h1 id="hero-title">{t.siteTagline}</h1>
       <p class="sub">
         <Nw text={zh
@@ -80,16 +77,21 @@ const jsonLd = [
         <a class="btn ghost" data-track="learning_path_start" data-path="ai" href={href(`${lang}/learn-with-ai/`)}>{zh ? '请 AI 带练' : 'Learn with AI'}</a>
         <a class="btn ghost" href="#contents-title">{zh ? '浏览全部章节' : 'Browse all chapters'}</a>
       </div>
-      <p><Nw text={zh
+      <p class="hero-note"><Nw text={zh
         ? '推荐从「哈希链」实验开始：不用钱包术语，几分钟内就能看到改一个区块怎样弄断后面的链接。实验页不会签名，也不会发交易。'
-        : 'Start with the hash-chain lab: no wallet jargon, and in a few minutes you see how editing one block breaks the later links. A lab page never signs or sends a transaction.'} />
-      </p>
+        : 'Start with the hash-chain lab: no wallet jargon, and in a few minutes you see how editing one block breaks the later links. A lab page never signs or sends a transaction.'} /></p>
+      <div class="hero-stage">
+        <div class="hero-art">
+          <img src={href(`diagrams/${lang}/counter.svg`)} width="960" height="540"
+            alt={zh ? 'Counter 实验：计数从 0 加到 1，清零，再加到 2。每一步都留下交易记录，清零不会抹掉历史。' : 'The Counter lab: the count rises from 0 to 1, resets, then reaches 2. Each step leaves a transaction record. Resetting does not erase history.'} />
+        </div>
+        <div class="hero-stage-foot">
+          <a href={href(`${lang}/chapters/08-lab-counter/#inspect-a-transaction`)}>
+            {zh ? '无需钱包或账号，先跟着核对一笔 Sepolia 测试网交易' : 'No wallet or account needed: inspect a live Sepolia testnet transaction'}<span aria-hidden="true"> →</span>
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="hero-art">
-      <img src={href(`diagrams/${lang}/counter.svg`)} width="960" height="540"
-        alt={zh ? 'Counter 实验：计数从 0 加到 1，清零，再加到 2。每一步都留下交易记录，清零不会抹掉历史。' : 'The Counter lab: the count rises from 0 to 1, resets, then reaches 2. Each step leaves a transaction record. Resetting does not erase history.'} />
-    </div>
-   </div>
   </section>
 
   <div class="home-section notes-stack">

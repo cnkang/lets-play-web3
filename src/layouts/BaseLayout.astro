@@ -70,8 +70,8 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
     <link rel="sitemap" href={href('sitemap.xml')} />
     <link rel="describedby" href={href('llms.txt')} />
     {currentSlug && !noindex && <link rel="alternate" type="text/markdown" href={href(`${lang}/${path}index.md`)} />}
-    <meta name="theme-color" content="#f6f5fe" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#100d22" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content={ogType} />
@@ -104,27 +104,28 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
       })()
     </script>
   </head>
-  <body>
+  <body class={path === '' ? 'is-home' : currentSlug ? 'is-chapter' : undefined}>
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href={href(`${lang}/`)} aria-current={path === '' ? 'page' : undefined}>
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#7b4dff" />
-                <stop offset="1" stop-color="#4218c2" />
-              </linearGradient>
-            </defs>
-            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#brand-grad)" />
-            <path d="M12.5 9.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L14 8.74a1 1 0 0 0-1.5.86Z" fill="#ffffff" />
-            <circle cx="25" cy="25" r="3.6" fill="#ff7a59" stroke="#ffffff" stroke-width="1.6" />
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#1d4ed8" />
+            <path d="M16 7.5 23.5 11.8v8.4L16 24.5l-7.5-4.3v-8.4L16 7.5Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+            <path d="M13.8 13.1v5.8l5.2-2.9-5.2-2.9Z" fill="#ffffff" />
           </svg>
           <span class="brand-text">{t.brandLead} <span class="brand-accent">{t.brandAccent}</span></span>
         </a>
         <nav class="main-nav" aria-label={lang === 'zh' ? '主导航' : 'Main'}>
           <ul>
-            {nav.map((n) => <li><a href={n.href} aria-current={navKey === n.key ? 'page' : undefined}>{n.text}</a></li>)}
+            {nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={navKey === n.key ? 'page' : undefined}>
+                  <span>{n.text}</span>
+                  {n.key === 'search' && <kbd class="nav-kbd" aria-hidden="true">/</kbd>}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
         <div class="header-tools">
@@ -135,7 +136,8 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
             <span class="visually-hidden">{lang === 'zh' ? '（切换到本页的英文版本）' : ' (switch to the Chinese version of this page)'}</span>
           </a>
           <button type="button" class="tool-btn theme-toggle" aria-pressed="false" data-label-light={lang === 'zh' ? '深色模式' : 'Dark mode'} aria-label={lang === 'zh' ? '深色模式' : 'Dark mode'}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           </button>
           <button type="button" class="tool-btn menu-btn" aria-expanded="false" aria-controls="menu-panel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -143,6 +145,7 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
           </button>
         </div>
       </div>
+      {currentSlug && <div class="read-progress" aria-hidden="true"></div>}
     </header>
 
     {/* Language hint: shown by JS only when the browser prefers the other edition
@@ -492,6 +495,13 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
         const bar = document.createElement('div')
         bar.className = 'code-tools'
         bar.dataset.pagefindIgnore = ''
+        const langName = pre.dataset.language
+        if (langName && langName !== 'plaintext' && langName !== 'text') {
+          const badge = document.createElement('span')
+          badge.className = 'code-lang'
+          badge.textContent = langName
+          bar.appendChild(badge)
+        }
         const button = document.createElement('button')
         button.type = 'button'
         button.className = 'copy-btn code-copy'
@@ -502,6 +512,66 @@ const ga4Enabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
         bar.appendChild(button)
         pre.before(bar)
       })
+
+      // ---- Header scrolled separation & chapter reading progress
+      ;(() => {
+        const header = document.querySelector<HTMLElement>('.site-header')
+        const progressEl = header?.querySelector<HTMLElement>('.read-progress') ?? null
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        let scrollRaf = 0
+        const updateHeader = () => {
+          scrollRaf = 0
+          if (header) header.dataset.scrolled = window.scrollY > 8 ? 'true' : 'false'
+          if (progressEl && !reduced) {
+            const max = document.documentElement.scrollHeight - window.innerHeight
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+            progressEl.style.setProperty('--read-progress', ratio.toFixed(4))
+          }
+        }
+        updateHeader()
+        window.addEventListener('scroll', () => {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(updateHeader)
+        }, { passive: true })
+        window.addEventListener('resize', updateHeader, { passive: true })
+      })()
+
+      // ---- On-page TOC scroll-spy
+      ;(() => {
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.onpage a[href^="#"]'))
+        if (!links.length || !('IntersectionObserver' in window)) return
+        const items = links
+          .map((a) => {
+            const id = decodeURIComponent((a.getAttribute('href') || '').slice(1))
+            const heading = id ? document.getElementById(id) : null
+            return heading ? { a, heading } : null
+          })
+          .filter((x): x is { a: HTMLAnchorElement; heading: HTMLElement } => x !== null)
+        if (!items.length) return
+        const setCurrent = (active: HTMLAnchorElement | null) => {
+          for (const { a } of items) {
+            if (a === active) a.setAttribute('aria-current', 'location')
+            else a.removeAttribute('aria-current')
+          }
+        }
+        const visible = new Set<HTMLElement>()
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) visible.add(e.target as HTMLElement)
+            else visible.delete(e.target as HTMLElement)
+          }
+          if (visible.size) {
+            const first = items.find(({ heading }) => visible.has(heading))
+            if (first) setCurrent(first.a)
+          } else {
+            let last: { a: HTMLAnchorElement; heading: HTMLElement } | null = null
+            for (const item of items) {
+              if (item.heading.getBoundingClientRect().top <= 120) last = item
+            }
+            setCurrent(last ? last.a : items[0].a)
+          }
+        }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 })
+        for (const { heading } of items) io.observe(heading)
+      })()
 
       // ---- Shared clipboard handler. The visible label never changes: success
       // adds a small mark and the live region announces a short status, never
