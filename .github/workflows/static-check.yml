@@ -22,10 +22,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: "Unit tests for labs and learning events"
+        run: npm test
       - name: "Content pairs and glossary references"
         run: npm run check:content
       - name: "Secret scan (provenance skipped: sources are not in this repo)"
         run: npm run check:facts
+      - name: "P2 bundled evidence (external archive stays SKIPPED here; not a pass of the raw tree)"
+        run: npm run check:evidence
+      - name: "Local oracle guard refuses non-loopback and a non-31337 chain before any write"
+        run: npm run check:guards
       - name: "Build and check the root deployment"
         run: npm run build && npm run check:build
       - name: "Build and check the subpath deployment"

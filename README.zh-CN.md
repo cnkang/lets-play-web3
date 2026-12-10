@@ -8,12 +8,15 @@
 
 **[阅读中文版](https://letsplayweb3.liukang.com/zh/)** · **[从第 1 章开始](https://letsplayweb3.liukang.com/zh/chapters/01-how-to-read/)** · [English site](https://letsplayweb3.liukang.com/en/)
 
+不只是阅读 Web3，而是亲手玩懂 Web3。三个浏览器实验不需要钱包，也不花真钱：[授权额度](https://letsplayweb3.liukang.com/zh/labs/erc20-allowance/)、[恒定乘积资金池](https://letsplayweb3.liukang.com/zh/labs/constant-product-amm/)、[SHA-256 哈希链](https://letsplayweb3.liukang.com/zh/labs/hash-chain/)。它们是模拟。章节里的实验记录仍然是证据。[问题指南](https://letsplayweb3.liukang.com/zh/guides/)和[给 AI 代理的提示词](https://letsplayweb3.liukang.com/zh/learn-with-ai/)也守着同一条边界。
+
 想先看一眼？[到第 8 章看一笔测试网交易](https://letsplayweb3.liukang.com/zh/chapters/08-lab-counter/#inspect-a-transaction)：先看是否成功、有没有代币转账、留下了什么事件。阅读和查询都不需要连接钱包、领币或注册账号。
 
 ## 目前能读到什么
 
-- 中英文各有 16 个正文章节，最后附 3 个不占章节号的附录，收录地址与交易、凭证说明、术语和自测题。
+- 中英文各有 19 个正文章节，最后附 3 个不占章节号的附录，收录地址与交易、凭证说明、术语和自测题。
 - **Phase-0 基础实验与复核已结束；Phase-1 DeFi 实验已于 2026-11-19 在 Sepolia 完成。** 第 16 章记录了兑换、套利、v2 和 v3 流动性实验，使用它自己的快照（区块 12165973）。测试币没有任何真实价值。
+- **第 17–19 章是后来的本地实验，不是新的 Sepolia 广播。** 第 17、18 章在本地 Anvil 上写入，只读分叉源仍是区块 12165973（借贷、清算、闪电贷）。第 19 章完全自建，没有分叉。本地哈希不是 Sepolia 交易。测试币计价不是收入。
 - 链上数字保留 **2026-11-12 15:39:55 UTC+8 / Sepolia 区块 12117419** 的历史快照，不是实时余额；第 16 章用自己的快照（2026-11-19 / 区块 12165973）。MBox-Burn 剩余授权已在 Phase-0 收尾时撤销；Sourcify 为 8/8 匹配（5 个 `exact_match`、3 个 `match`）；Etherscan 在快照时仍排队。UBOX V4 只做了本地测试与模拟，从未上链。[第 15 章](https://letsplayweb3.liukang.com/zh/chapters/15-evidence-p0/)解释这些证据各能说明什么。
 - Phase-0 结论是 **PASS WITH FINDINGS（通过，但有发现）**，不等于「没有漏洞」。这是 Kang 整理的个人学习资料，不是正式审计，也不属于 Ethereum 或 Etherscan 官方出版物。
 
@@ -43,6 +46,7 @@ npm run preview   # 预览构建结果
 
 | 命令 | 用途 |
 | --- | --- |
+| `npm test` | 运行浏览器实验和学习事件的单元测试，不需要额外依赖 |
 | `npm run check:content` | 检查中英章节配对、frontmatter 和术语；构建前也会自动运行 |
 | `npm run check:facts` | 在可用实验记录里查找地址与哈希；始终扫描疑似密钥 |
 | `npm run check:build` | 用与构建相同的 `SITE_URL`、`BASE` 检查站内链接、资源和语言/SEO 网址 |

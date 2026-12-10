@@ -5,7 +5,7 @@ navTitle: "16 · DeFi labs: swaps, arbitrage and liquidity"
 part: p1-defi
 order: 160
 status: published
-updated: "2026-11-19"
+updated: "2026-11-25"
 snapshot:
   at: "2026-11-19T11:58:12+08:00"
   block: 12165973
@@ -17,8 +17,24 @@ snapshot:
 
 - On-chain figures in this chapter are as of **2026-11-19 11:58:12 Singapore time (UTC+8)**, Sepolia block **12165973**. They are separate from the "2026-11-12 / block 12117419" snapshot used in earlier chapters.
 - Account A is the same test account as before: <Addr a="0xE3e61E8650A1E203Be24a83Ea050Ccc4113e25AC" short />. This chapter sent **23 transactions** in total (nonce 20 → 42). Kang approved each one explicitly in advance.
-- **Test tokens have no real value.** "Earning over a thousand USDC" below is a learning number. It is not income and not investment advice.
+- **Test tokens have no real value.** "Earning over a thousand USDC" below is a learning number.
 - "Fork rehearsal" means a simulation on a local copy of the chain. It is labelled separately and is never presented as an on-chain result.
+
+</Callout>
+
+<Callout type="note" title="A browser pool is not this chapter’s swap">
+
+The [constant-product lab](../../labs/constant-product-amm/) lets you change reserves, a fee, and a minimum received amount. Price impact is already in the quote. Slippage is the gap if the pool moves before you trade. The lab does not repeat the Sepolia swap in this chapter, and it is not Uniswap v3.
+
+</Callout>
+
+<Callout type="note" title="What you will learn">
+
+- How one swap lines up a quote with the amount on the receipt, the minimum received, and the fee.
+- Why two pools for the same pair can show wildly different prices, and why a testnet odd price is not repeatable real income.
+- The difference between an exact approval and an infinite approval, and why this chapter never signed Permit or Permit2.
+- How providing liquidity earns fees and carries impermanent loss, and why overpaid ETH must be refunded in the same transaction.
+- How to check the same steps on a local fork with Foundry before sending anything on a public chain.
 
 </Callout>
 
@@ -58,7 +74,7 @@ A real counter-example: the WETH/USDC 0.05% pool address held 121.46 WETH and 53
 
 - **<Term id="price-impact">Price impact</Term>**: how much your own order moves the price. The odd pool in this chapter held only about 1,630 USDC. Selling a single EURC moved its price from about 152.75 to about 123.9.
 - **<Term id="slippage">Slippage</Term>**: the difference between the amount quoted for your swap and the amount you receive. The quote already accounts for the size of your order. If someone trades before you, the pool can give you a different amount.
-- **<Term id="min-received">Minimum received</Term>**: the floor you set. If the swap would pay less when it runs, the whole transaction reverts and you lose only the fee. It is a floor, not a forecast, and not a limit order. Setting it to 0 removes the protection.
+- **<Term id="min-received">Minimum received</Term>**: the floor you set. If the swap would pay less when it runs, the whole transaction reverts and you lose only the fee. It only protects this fill. It does not forecast a future price, and it is not a limit order. Setting it to 0 removes the protection.
 - **<Term id="deadline">Deadline</Term>**: after this time the transaction is void. Every swap here used a deadline of about 20 minutes.
 
 ## Approvals: give exactly what is needed
@@ -92,7 +108,7 @@ The chain only guarantees that **bytecode** is public. Only <Term id="verificati
 
 1. **Quote**: at block 12165307, the WETH/USDC 0.05% pool (<Addr a="0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1" short />) quoted 0.001 WETH → **30.124575 USDC**. That was 0.165 USDC more than the 1% pool.
 2. **Minimum received**: quote × 99.5% = **29.973952 USDC**. The deadline was about 20 minutes.
-3. **<Term id="simulate">Simulate</Term> first**: the public-node rehearsal succeeded and estimated 388,578 gas. Running it on a local <Term id="fork">fork</Term> used 271,686 gas.
+3. **<Term id="simulate">Simulate</Term> first**: the public-node rehearsal succeeded and estimated 388,578 gas. Running it on a local <Term id="fork">fork</Term> (a copy of the chain state on your own computer) used 271,686 gas.
 4. **No approval to pay in ETH**: the ETH goes with the transaction to the <Term id="router">router</Term> SwapRouter02 (<Addr a="0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E" short />). It wraps the ETH into WETH automatically.
 5. **Send**: sent after Kang approved.
 
@@ -139,7 +155,7 @@ Kang set the minimum received for selling 1 EURC at **130 USDC**. Each group is 
 
 </T>
 
-Transaction 4 was quoted 0.000033234431958439 WETH and received about **0.08%** less. Between the quote and the trade, someone else traded in that pool and moved the price. The amount still beat the minimum of 0.000033068259798646, so the swap went through. **That is slippage, and that is why the minimum exists.**
+Transaction 4 was quoted 0.000033234431958439 WETH and received about **0.08%** less. Between the quote and the trade, someone else traded in that pool and moved the price. The amount still beat the minimum of 0.000033068259798646, so the swap went through. The gap between quote and fill is slippage. The minimum received stops a fill that has drifted too far.
 
 Each approval was used up exactly by its swap, so the allowance went back to 0 by itself.
 
@@ -192,7 +208,7 @@ The script spent 0.5 USDC at a time on whichever pool bought the most EURC. It t
 
 - Transaction 29 sold **54.713104 EURC** for **1053.128756 USDC** (minimum 1047.776677). The four steps were bundled in one transaction: all succeed or none do.
 - A's USDC rose by **968.628756** (planned 969.08). The gap is the 0.150292 EURC extra from v2, which stayed in the account unsold.
-- The odd pool's price fell from about 123.91 to about **2.99 USDC/EURC**, close to the cost of buying EURC elsewhere (about 3). **Selling where the price is high pushes that price down.** That is how arbitrage pulls prices back.
+- The odd pool's price fell from about 123.91 to about **2.99 USDC/EURC**, close to the cost of buying EURC elsewhere (about 3). **Selling where the price is high pushes that price down.**
 - All allowances were 0 afterwards.
 
 </Lab>
@@ -223,7 +239,7 @@ After the arbitrage, A held only 0.150292 EURC, but had started with 20. Kang wa
 
 </T>
 
-**Kang chose plan Y on purpose**: to show the starting amount coming back, plus "earning" a tiny bit more. Plan Y is not the cheapest. It costs about 0.79 USDC more and returns about 0.2 EURC more, with two fewer transactions and no leftover allowance. This was a deliberate trade-off, not a mistake.
+**Kang chose plan Y on purpose**: to show the starting amount coming back, plus "earning" a tiny bit more. Plan Y costs about 0.79 USDC more and returns about 0.2 EURC more, with two fewer transactions and no leftover allowance. The trade-off buys a simpler path.
 
 <Lab title="Plan Y on-chain (4 transactions)" goal="Hold at least 20 EURC again">
 
@@ -255,7 +271,7 @@ In total **63.5 USDC** bought **20.05359 EURC**. A's EURC became **20.203882** (
 
 </T>
 
-**In one sentence**: a simulation only shows what would happen in that block's state. By the time you send, time has passed and others may have traded first, so always set a minimum received.
+A simulation only shows what would happen in that block's state. By the time you send, time has passed and others may have traded first, so always set a minimum received.
 
 ## Impermanent loss on paper
 
@@ -365,7 +381,7 @@ The price fell only about 11%, and all of the position's USDC turned into WETH. 
 
 ## Surprises and easter eggs
 
-These unexpected moments taught the most:
+A few surprises from the labs:
 
 - **The first send attempt failed, and nothing was sent.** It stopped at the fork pre-check with a network error (`fetch failed`). The nonce did not change, which proves no transaction reached the chain. **Pre-check first and stop on failure.** That rule protected the account.
 - **A run was interrupted, but nothing was duplicated.** One send script ended right after printing its last "broadcast" line. The chain shows four transactions with nonces 21, 22, 23 and 24, and no duplicates. **After an interruption, check the nonce and the chain before you re-run anything.**
@@ -373,13 +389,15 @@ These unexpected moments taught the most:
 - **cirBTC has no pools at all.** Being able to get a token does not mean you can sell it. Before buying any token, check for a pool deep enough to sell into.
 - **A self-swap earns back only about 2.3% of its own fee**, and **EURC dipped to about 17.37**. See Lab 5.
 - **ETH goes into v3 and WETH comes out**, and **the fees were 0**. See Lab 6.
-- **The rehearsal and the real run produced the same NFT number, #234636.** The v2 LP amount and withdrawals matched exactly too, because nobody else traded those pools during those minutes. **An exact match is luck, not the norm.**
+- **The rehearsal and the real run produced the same NFT number, #234636.** The v2 LP amount and withdrawals matched exactly too, because nobody else traded those pools during those minutes. The next run will often disagree.
 - **One approval cost 137,757 gas.** On Sepolia, approvals of USDC and EURC each used 137,757 gas, far more than the tens of thousands that tutorials often quote. The reason was not investigated. **Use the current estimate and a fork measurement, not numbers from a tutorial.**
 - **We took someone else's leftover 1 wei.** See the safety warning above.
 
 ## Try it yourself: copyable commands
 
-The labs above used scripts. The commands below do the same steps by hand with <Term id="foundry">Foundry</Term>'s `cast` and `anvil` tools, so you can check the results or practise the labs. **They are split into three levels:**
+The labs above used scripts. The commands below do the same steps by hand with <Term id="foundry">Foundry</Term>'s `cast` and `anvil` tools, so you can check the results or practise the labs. `anvil` is Foundry's local chain simulator. With `--fork-url` it copies live chain state onto your computer; writes stay on that copy.
+
+The commands fall into three levels:
 
 1. **Read-only checks** call contracts through an <Term id="eth-call">eth_call</Term>. They sign nothing and cost nothing.
 2. **Rehearsals on a local fork** run real transactions, but only on a copy of Sepolia on your own computer. Nothing reaches the real chain, and no <Term id="private-key">private key</Term> is needed.
@@ -420,6 +438,11 @@ export POOL=0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1
 ```
 
 Before you rely on any address, check it against the official docs and make sure Etherscan shows verified source. Variables last only in this terminal window. In a new window, copy the block again.
+
+The main labs above already tell the story. Expand below when you want the full read-only checks, local fork rehearsals, and Sepolia send commands.
+
+<details>
+<summary>Technical details and verification evidence (expand)</summary>
 
 ### Read-only checks (no signature, no cost)
 
@@ -464,7 +487,7 @@ Expected: `true`, `12165362` and `1000000000000000` (0.001 ETH in wei).
 
 ### Rehearse on a local fork (the real chain is not touched)
 
-Open a **second terminal** and start a local copy of Sepolia. Leave it running:
+Open a **second terminal** and start a local copy of Sepolia with `anvil`. Leave it running:
 
 ```bash
 anvil --fork-url https://ethereum-sepolia-rpc.publicnode.com --port 8545
@@ -480,7 +503,7 @@ cast rpc anvil_setBalance $ME 0x16345785D8A0000 --rpc-url $FORK
 cast balance $ME --ether --rpc-url $FORK
 ```
 
-The fork also reports chain ID `11155111`, so always check which URL a command uses. If your test wallet has no USDC or EURC yet, you can set `ME` to the book's account A (`0xE3e61E8650A1E203Be24a83Ea050Ccc4113e25AC`) **on the fork only** and borrow its test balances. If you switch addresses, rerun the block above so Anvil uses and funds the new address. On the real chain nobody can send from another address without its key.
+The fork also reports chain ID `11155111`, so always check which URL a command uses. If your test wallet has no USDC or EURC yet, you can set `ME` to the book's account A (`0xE3e61E8650A1E203Be24a83Ea050Ccc4113e25AC`) **on the fork only** and borrow its test balances. If you switch addresses, rerun the block above so Anvil uses and funds the new address. On the real chain, without a known usable private key, nobody can send from another address.
 
 To start over, stop `anvil` with Ctrl+C, start it again, and copy the block above again.
 
@@ -654,6 +677,8 @@ cast send $USDC "approve(address,uint256)" $SR02 1000000 --account lab-test --rp
 
 `cast` asks for the keystore password. Before you press Enter, check the URL, the contract, the amount and the minimum. Then look up the transaction hash on Sepolia Etherscan. After the approval alone, the allowance should be `1000000` (1 USDC). After the router spends that amount, check that the allowance is zero. If you stop after approving, revoke it by approving zero for the same router.
 
+</details>
+
 ## Safety checklist
 
 1. Use only the testnet and test tokens. Test tokens have no value.
@@ -696,6 +721,8 @@ Nothing in the table is rounded. Each amount is the on-chain integer converted w
 - Providing liquidity earns fees and carries impermanent loss. v3 magnifies both and earns nothing out of range.
 - Refund overpaid ETH in the same transaction. Anyone can take change left in a router.
 
+For a self-check, try the Appendix C questions on swaps, approvals and liquidity.
+
 ## Where to read more
 
 - Uniswap v3 Sepolia deployments: [Uniswap docs](https://docs.uniswap.org/contracts/v3/reference/deployments/ethereum-deployments)
@@ -703,3 +730,7 @@ Nothing in the table is rounded. Each amount is the on-chain integer converted w
 - Circle USDC contract addresses: [Circle docs](https://developers.circle.com/stablecoins/usdc-contract-addresses)
 - Uniswap v3 periphery source (`PeripheryPayments.sol`): [GitHub repository](https://github.com/Uniswap/v3-periphery)
 - Sepolia Etherscan: [sepolia.etherscan.io](https://sepolia.etherscan.io/)
+
+## Continue reading
+
+Chapter 16’s swaps happened on Sepolia. The next chapter asks a different question. After you supply tokens to a lending market, does a lower price take the collateral by itself? Those writes are not on a public chain. Read the environment note at the start of that chapter. This chapter’s snapshot and the figures above stay as they are.

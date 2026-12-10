@@ -13,10 +13,12 @@ export const ui = {
     /** wordmark: lead text + accented part */
     brandLead: '一起玩',
     brandAccent: 'Web3',
-    siteTagline: '从生活例子看懂区块链，用测试网实验核对',
-    seoTagline: '双语区块链入门指南',
+    siteTagline: '动手玩，轻松学懂 Web3',
+    seoTagline: 'Web3 零基础入门：区块链与 DeFi 免费互动教程',
+
     contents: '目录',
     start: '开始阅读',
+    labs: '实验',
     appendix: '地址与交易',
     glossary: '术语与自测',
     search: '搜索',
@@ -27,18 +29,21 @@ export const ui = {
     switchLabel: '切换到英文版',
     skip: '跳到正文',
     footer:
-      '非官方的个人学习资料，与 Ethereum、Etherscan 或任何公司无关 · 仅 Ethereum Sepolia 测试网 · 不构成投资建议',
+      '个人学习笔记，与 Ethereum、Etherscan 或任何公司无关 · 公开广播仅在 Ethereum Sepolia · 第 17–19 章是本机实验 · 不是投资建议',
     snapshot: '链上数字截至 2026-11-12 15:39:55（新加坡时间，UTC+8）· Sepolia 区块 12117419',
+
     menu: '菜单'
   },
   en: {
     siteTitle: 'Let’s Play Web3',
     brandLead: 'Let’s Play',
     brandAccent: 'Web3',
-    siteTagline: 'Learn how blockchains work. See for yourself on a testnet.',
-    seoTagline: 'A hands-on blockchain guide',
+    siteTagline: 'Learn Web3 by playing with it',
+    seoTagline: 'Learn Web3 for Free: Interactive Blockchain & DeFi Tutorials',
+
     contents: 'Contents',
     start: 'Start reading',
+    labs: 'Labs',
     appendix: 'Addresses & transactions',
     glossary: 'Glossary & quiz',
     search: 'Search',
@@ -49,8 +54,9 @@ export const ui = {
     switchLabel: 'Switch to Chinese',
     skip: 'Skip to content',
     footer:
-      'Unofficial personal study notes, not affiliated with Ethereum, Etherscan or any company · Ethereum Sepolia testnet only · Not financial advice',
+      'Personal study notes, not affiliated with Ethereum, Etherscan, or any company · Public broadcasts only on Ethereum Sepolia · Chapters 17–19 run locally · Not financial advice',
     snapshot: 'On-chain figures as of 2026-11-12 15:39:55 Singapore time (UTC+8) · Sepolia block 12117419',
+
     menu: 'Menu'
   }
 } as const
